@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="IA na Prática: do Zero aos Agentes" />
   <meta
     name="twitter:description"
-    content="Do primeiro prompt ao seu próprio sistema no ar: 8 gráficos interativos, tour visual do Google Antigravity, guia das 3 camadas e glossário de bolso."
+    content="Do primeiro prompt ao seu próprio sistema no ar: 9 gráficos interativos, tour visual do Google Antigravity, guia das 3 camadas e glossário de bolso."
   />
   <meta name="twitter:image" content="https://erykwho.github.io/learning-ai/assets/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -162,7 +162,7 @@
         </p>
         <div class="hero-meta">
           <span>Trilha essencial: ~35–45 min · Completo: ~1h15–1h30</span>
-          <span>8 gráficos interativos · Tour visual · Laboratório Web · 3 camadas</span>
+          <span>9 gráficos interativos · Tour visual · Slash Commands · Laboratório Web</span>
           <span>Foco prático · Sem pré-requisitos de código</span>
         </div>
 
@@ -431,7 +431,7 @@
           </summary>
           <div class="deep-dive-body">
             <p>
-              Quando uma tarefa é grande demais para um único "quadro branco" de contexto, o agente principal pode chamar <strong>Subagentes</strong> — como um maestro delegando para um pesquisador, um revisor e um testador trabalharem em paralelo e devolverem apenas o resumo limpo do resultado.
+              Quando uma tarefa é grande demais para um único "quadro branco" de contexto, o agente principal pode chamar <strong>Subagentes</strong> — como um maestro delegando para um pesquisador, um revisor e um testador trabalharem em paralelo e devolverem apenas o resumo limpo do resultado. Na <a href="#sec-slash-commands">Seção 05</a> você vê como acionar isso na prática com <span class="inline-code">/swarm</span>, <span class="inline-code">/boost</span> e <span class="inline-code">/teamwork</span>.
             </p>
             <div class="deep-dive-refs">
               <span class="deep-dive-refs-title">Saiba mais:</span>
@@ -1089,9 +1089,10 @@
           <a href="#sec-antigravity-nuvem">2. Nuvem vs. PC</a>
           <a href="#widget-antigravity-tour">3. Tour Visual</a>
           <a href="#sec-roteiros">4. 2 Roteiros</a>
-          <a href="#sec-frontend-backend">5. Frontend &amp; Backend</a>
-          <a href="#sec-agents-md">6. Memória (Opcional)</a>
-          <a href="#sec-truques">7. 8 Truques</a>
+          <a href="#sec-slash-commands">5. Slash Commands (/)</a>
+          <a href="#sec-frontend-backend">6. Frontend &amp; Backend</a>
+          <a href="#sec-agents-md">7. Memória (Opcional)</a>
+          <a href="#sec-truques">8. 8 Truques</a>
         </nav>
 
         <!-- Projects, Resources & Permissions Concept (Section 05) -->
@@ -1338,6 +1339,204 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
               <strong>Somar 1 recurso novo</strong>
               <span>"Perfeito. Agora inclua o filtro de notas de 1 a 5 estrelas."</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Slash Commands & Multi-Agent Orchestration (Section 05) -->
+        <h3 id="sec-slash-commands">Comandos com barra (<span class="inline-code">/</span>): do pedido simples ao time de agentes</h3>
+        <p>
+          Nos dois roteiros acima você já viu <span class="inline-code">/plan</span> e <span class="inline-code">/grill-me</span>. Mas digitar uma barra (<span class="inline-code">/</span>) no início da mensagem no Google Antigravity faz muito mais do que dar um palpite ao modelo: pense nos <strong>slash commands</strong> como as <strong>marchas de um carro ou os modos de operação de um estúdio</strong>. Uma mensagem comum aciona <em>1 agente trabalhando sozinho no modo padrão</em>; já um comando com barra diz ao Harness <strong>como organizar o trabalho inteiro</strong> — desde te entrevistar antes de mexer em qualquer arquivo até montar um time completo de agentes especialistas revisando o trabalho uns dos outros.
+        </p>
+
+        <div class="slash-levels-grid" aria-label="Os 3 níveis dos comandos com barra no Google Antigravity">
+          <article class="slash-level-card is-align">
+            <span class="slash-level-kicker">Nível 1 · Alinhar antes de agir</span>
+            <h4>Zero surpresas no começo</h4>
+            <p>
+              Faz o agente esclarecer dúvidas e escrever o plano antes de tocar nos seus arquivos — evitando retrabalho logo na saída.
+            </p>
+            <div class="slash-level-cmds">
+              <span class="slash-cmd-chip">/plan</span>
+              <span class="slash-cmd-chip">/grill-me</span>
+              <span class="slash-cmd-chip">/plan /grill-me</span>
+            </div>
+          </article>
+
+          <article class="slash-level-card is-auto">
+            <span class="slash-level-kicker">Nível 2 · Autonomia e ferramentas</span>
+            <h4>Ir até o fim e memorizar</h4>
+            <p>
+              Mantém 1 agente obstinado até provar que terminou, testa telas no navegador real ou salva o que aprendeu em Regras e Skills.
+            </p>
+            <div class="slash-level-cmds">
+              <span class="slash-cmd-chip">/goal</span>
+              <span class="slash-cmd-chip">/browser</span>
+              <span class="slash-cmd-chip">/learn</span>
+              <span class="slash-cmd-chip">/schedule</span>
+            </div>
+          </article>
+
+          <article class="slash-level-card is-multi">
+            <span class="slash-level-kicker">Nível 3 · Times Multi-Agentes</span>
+            <h4>Paralelismo e auditoria real</h4>
+            <p>
+              Quando 1 agente sozinho não basta: divide tarefas em paralelo com revisor, desafia soluções difíceis ou executa projetos inteiros por marcos.
+            </p>
+            <div class="slash-level-cmds">
+              <span class="slash-cmd-chip">/swarm</span>
+              <span class="slash-cmd-chip">/boost</span>
+              <span class="slash-cmd-chip">/teamwork</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Graphic 05: Slash Commands & Multi-Agent Explorer -->
+        <div class="interactive-stage" id="widget-slash-commands" aria-label="Explorador interativo de Slash Commands e Multi-Agentes do Google Antigravity">
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <p class="stage-eyebrow">Gráfico Interativo 05 · Painel de Slash Commands &amp; Multi-Agentes</p>
+              <h4 class="stage-title">Qual comando com barra usar agora? Compare os bastidores ao vivo</h4>
+              <p class="stage-hint">Escolha a sua situação abaixo (ou clique direto nos 5 modos) para ver o diagrama de como o Antigravity organiza os agentes, quando usar, disponibilidade por plano e um prompt pronto para copiar.</p>
+            </div>
+          </div>
+
+          <div class="slash-scenarios-block">
+            <span class="slash-scenarios-label">1. Escolha a sua situação atual:</span>
+            <div class="slash-scenarios-wrap" id="slash-scenarios" role="group" aria-label="Escolher comando pela situação"></div>
+          </div>
+
+          <div class="slash-tabs-grid" id="slash-mode-tabs" role="tablist" aria-label="Modos de comandos com barra"></div>
+
+          <p class="svg-scroll-hint" aria-hidden="true">← Deslize o diagrama para o lado para ver o fluxo completo →</p>
+          <div class="slash-svg-wrap" id="slash-svg-stage" aria-live="polite"></div>
+
+          <div class="slash-detail-panel" id="slash-detail-panel" role="tabpanel" aria-live="polite"></div>
+
+          <div class="era-nav-row">
+            <button type="button" class="nav-step-btn" id="slash-prev-btn">← Modo anterior</button>
+            <span class="era-counter" id="slash-counter">Modo 1 de 5 · /plan e /grill-me</span>
+            <button type="button" class="nav-step-btn" id="slash-next-btn">Próximo modo →</button>
+          </div>
+        </div>
+
+        <h4>Outros atalhos úteis no dia a dia (além dos 5 modos principais)</h4>
+        <p>
+          Sempre que você digita <span class="inline-code">/</span> na caixa de mensagem, o menu do Antigravity também sugere atalhos práticos para testar, agendar ou salvar conhecimento:
+        </p>
+
+        <div class="slash-extras-grid">
+          <article class="slash-extra-card">
+            <div class="slash-extra-head">
+              <span class="slash-extra-cmd">/browser</span>
+              <span class="slash-extra-tag">Teste visual ao vivo</span>
+            </div>
+            <p>
+              Delega para um agente navegador abrir o site de verdade, clicar em botões, preencher formulários e conferir visualmente se nada quebrou — ideal depois de criar uma página web.
+            </p>
+          </article>
+
+          <article class="slash-extra-card">
+            <div class="slash-extra-head">
+              <span class="slash-extra-cmd">/learn</span>
+              <span class="slash-extra-tag">Memória durável</span>
+            </div>
+            <p>
+              Ao final de uma conversa em que você corrigiu o agente, digitar <span class="inline-code">/learn</span> faz ele propor transformar aquela lição em Regra ou Skill (sempre pedindo seu OK antes de salvar).
+            </p>
+          </article>
+
+          <article class="slash-extra-card">
+            <div class="slash-extra-head">
+              <span class="slash-extra-cmd">/schedule</span>
+              <span class="slash-extra-tag">Timers e rotinas</span>
+            </div>
+            <p>
+              Agenda um lembrete único ou recorrente (tipo despertador inteligente) que acorda o agente para verificar progresso ou rodar uma checagem periódica em segundo plano.
+            </p>
+          </article>
+
+          <article class="slash-extra-card">
+            <div class="slash-extra-head">
+              <span class="slash-extra-cmd">/btw e /&lt;nome-da-skill&gt;</span>
+              <span class="slash-extra-tag">Atalhos rápidos</span>
+            </div>
+            <p>
+              Use <span class="inline-code">/btw</span> para tirar uma dúvida lateral sem interromper a tarefa atual; ou digite <span class="inline-code">/</span> seguido do nome de qualquer Skill conectada (como <span class="inline-code">/gdrive</span>) para chamá-la direto.
+            </p>
+          </article>
+        </div>
+
+        <h4>Guia de bolso: comparando 1 agente, <span class="inline-code">/goal</span>, <span class="inline-code">/swarm</span>, <span class="inline-code">/boost</span> e <span class="inline-code">/teamwork</span></h4>
+        <div class="stack-table-wrap">
+          <table class="stack-table">
+            <thead>
+              <tr>
+                <th>Comando / Modo</th>
+                <th>Analogia</th>
+                <th>Melhor para</th>
+                <th>Como verifica</th>
+                <th>Horizonte</th>
+                <th>Plano</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Padrão / <span class="inline-code">/plan</span> / <span class="inline-code">/grill-me</span></strong></td>
+                <td>Arquiteto + 1 engenheiro</td>
+                <td>Dia a dia, ajustes rápidos e alinhar ideias antes de mexer</td>
+                <td>Você revisa o plano e testa</td>
+                <td>Segundos a minutos</td>
+                <td>Todos os planos</td>
+              </tr>
+              <tr>
+                <td><strong><span class="inline-code">/goal</span></strong></td>
+                <td>Entregador obstinado</td>
+                <td>Tarefas longas onde o agente não pode parar na metade</td>
+                <td>Checagem de provas reais antes de parar</td>
+                <td>Minutos a horas</td>
+                <td>Todos os planos</td>
+              </tr>
+              <tr>
+                <td><strong><span class="inline-code">/swarm</span></strong></td>
+                <td>Mutirão no quadro ao vivo</td>
+                <td>Tarefas amplas que se dividem bem em frentes independentes</td>
+                <td>Revisor <span class="inline-code">@verifier</span> testa e audita diffs</td>
+                <td>Minutos a horas</td>
+                <td>Todos os planos <em>(Preview)</em></td>
+              </tr>
+              <tr>
+                <td><strong><span class="inline-code">/boost</span></strong></td>
+                <td>Junta médica desafiando a cura</td>
+                <td>Problemas <em>difíceis</em> (bugs teimosos, regras complexas)</td>
+                <td>Agentes tentam quebrar e corrigem em rodadas</td>
+                <td>Segundos a horas</td>
+                <td>Planos pagos</td>
+              </tr>
+              <tr>
+                <td><strong><span class="inline-code">/teamwork</span></strong></td>
+                <td>Construtora completa por etapas</td>
+                <td>Projetos gigantes de vários marcos, migrações ou pesquisa profunda</td>
+                <td>Auditores independentes (<em>Critic</em>, <em>Challenger</em>, <em>Auditor</em>)</td>
+                <td>Horas a dias</td>
+                <td>Planos pagos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gemini4-note-strip">
+          <p>
+            <strong>Regra de ouro para economizar cota:</strong> modos multi-agentes (<span class="inline-code">/swarm</span>, <span class="inline-code">/boost</span> e <span class="inline-code">/teamwork</span>) rodam vários agentes ao mesmo tempo, consumindo sua cota muito mais rápido que uma conversa normal. Comece sempre pelo modo simples (ou <span class="inline-code">/plan</span>) — e ligue o "turbo" multi-agentes só quando a tarefa realmente ganhar com paralelismo ou verificação rigorosa!
+          </p>
+          <p>
+            <strong>Mesmo escudo de segurança:</strong> nenhum comando com barra burla as permissões do seu Projeto nem desliga suas aprovações humanas. Além disso, no <span class="inline-code">/teamwork</span> o time trabalha numa pasta dedicada com propriedade exclusiva de arquivos para que dois agentes nunca sobrescrevam o trabalho um do outro.
+          </p>
+          <div class="gemini4-note-links">
+            <a class="era-ref-chip" href="https://antigravity.google/docs/commands/grill-me/" target="_blank" rel="noopener noreferrer">Docs: /grill-me ↗</a>
+            <a class="era-ref-chip" href="https://antigravity.google/docs/commands/goal/" target="_blank" rel="noopener noreferrer">Docs: /goal ↗</a>
+            <a class="era-ref-chip" href="https://antigravity.google/docs/swarm/" target="_blank" rel="noopener noreferrer">Docs: /swarm ↗</a>
+            <a class="era-ref-chip" href="https://antigravity.google/docs/boost/" target="_blank" rel="noopener noreferrer">Docs: /boost ↗</a>
+            <a class="era-ref-chip" href="https://antigravity.google/docs/teamwork/" target="_blank" rel="noopener noreferrer">Docs: /teamwork ↗</a>
           </div>
         </div>
 
@@ -1752,11 +1951,11 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
           <strong>Curiosidade real:</strong> esta página que você está lendo agora usa o pilar 1 e o pilar 3 — o código vive num repositório público no GitHub e é entregue gratuitamente pelo <strong>GitHub Pages</strong>. Quando o sistema precisa salvar dados dinâmicos de usuários (como o catálogo de metas da Seção 05), aí adicionamos o <strong>Neon Postgres</strong> (banco) + <strong>Vercel</strong> (servidor dinâmico).
         </p>
 
-        <!-- Interactive Widget 5: Deep Dive into the 3 Pillars -->
+        <!-- Interactive Widget 6: Deep Dive into the 3 Pillars -->
         <div class="interactive-stage" id="widget-pillars">
           <div class="stage-header">
             <div class="stage-title-group">
-              <p class="stage-eyebrow">Gráfico Interativo 05 · Por Dentro dos 3 Pilares</p>
+              <p class="stage-eyebrow">Gráfico Interativo 06 · Por Dentro dos 3 Pilares</p>
               <h3 class="stage-title">Como cada pilar funciona na prática (conceitos básicos sem jargão)</h3>
               <p class="stage-hint">Clique em cada pilar abaixo para ver o esquema visual nos bastidores, os 4 termos essenciais que você vai ouvir e o que pedir ao Antigravity.</p>
             </div>
@@ -1773,11 +1972,11 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
           <li><strong>Variáveis de Ambiente (<span class="inline-code">.env</span> — o cofre de senhas):</strong> a senha do seu banco Neon ou <em>chaves de API</em> (senhas eletrônicas para falar com outros serviços) <strong>nunca</strong> devem ser escritas dentro do código no GitHub. Elas ficam guardadas num painel secreto do servidor (Vercel), invisíveis ao público.</li>
         </ul>
 
-        <!-- Interactive Widget 6: Prompt-to-Server Pipeline & Rollback Simulator -->
+        <!-- Interactive Widget 7: Prompt-to-Server Pipeline & Rollback Simulator -->
         <div class="interactive-stage" id="widget-pipeline">
           <div class="stage-header">
             <div class="stage-title-group">
-              <p class="stage-eyebrow">Gráfico Interativo 06 · Ciclo de Vida Completo</p>
+              <p class="stage-eyebrow">Gráfico Interativo 07 · Ciclo de Vida Completo</p>
               <h3 class="stage-title">Do Prompt ao Servidor: clique em cada etapa (e teste o botão de emergência!)</h3>
               <p class="stage-hint">Acompanhe o caminho completo de uma alteração até a tela do usuário — depois aperte "Simular bug em produção!" para ver como o Rollback (voltar atrás em 1 clique) protege o sistema.</p>
             </div>
@@ -1961,11 +2160,11 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
           </p>
         </div>
 
-        <!-- Interactive Widget 7: Software Engineering Architecture Map -->
+        <!-- Interactive Widget 8: Software Engineering Architecture Map -->
         <div class="interactive-stage" id="widget-architecture">
           <div class="stage-header">
             <div class="stage-title-group">
-              <p class="stage-eyebrow">Gráfico Interativo 07 · Mapa da Engenharia de Software</p>
+              <p class="stage-eyebrow">Gráfico Interativo 08 · Mapa da Engenharia de Software</p>
               <h3 class="stage-title">Como todas as peças se conectam na Nuvem (clique em qualquer bloco ou simule um fluxo)</h3>
               <p class="stage-hint">Começamos pelo centro que você já conhece (Servidor + Banco). Clique nos blocos ao redor para explorar ou teste os 3 fluxos reais trabalhando juntos.</p>
             </div>
@@ -2045,11 +2244,11 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
           </p>
         </div>
 
-        <!-- Interactive Widget 8: Ecosystem Explorer -->
+        <!-- Interactive Widget 9: Ecosystem Explorer -->
         <div class="interactive-stage" id="widget-ecosystems">
           <div class="stage-header">
             <div class="stage-title-group">
-              <p class="stage-eyebrow">Gráfico Interativo 08</p>
+              <p class="stage-eyebrow">Gráfico Interativo 09</p>
               <h3 class="stage-title">Explorador de Ecossistemas: famílias de modelos e o que cada empresa usa</h3>
               <p class="stage-hint">Clique em cada aba abaixo para comparar as famílias de modelos, aplicativos de chat, harnesses de agentes e pontos fortes.</p>
             </div>
@@ -2215,9 +2414,9 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
             aria-label="Buscar termo no glossário"
           />
           <div class="pill-tabs glossary-tabs-inline" id="glossary-tabs" role="group" aria-label="Filtrar termos do glossário por categoria">
-            <button type="button" class="pill-tab is-active" data-cat="Todos" aria-pressed="true">Todos (52)</button>
+            <button type="button" class="pill-tab is-active" data-cat="Todos" aria-pressed="true">Todos (56)</button>
             <button type="button" class="pill-tab" data-cat="Fundamentos" aria-pressed="false">Fundamentos (16)</button>
-            <button type="button" class="pill-tab" data-cat="Agentes" aria-pressed="false">Agentes (16)</button>
+            <button type="button" class="pill-tab" data-cat="Agentes" aria-pressed="false">Agentes (20)</button>
             <button type="button" class="pill-tab" data-cat="Sistemas" aria-pressed="false">Sistemas (20)</button>
           </div>
         </div>

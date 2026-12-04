@@ -3262,6 +3262,495 @@
     renderDnsStep(0, false);
   }
 
+  /* ------------------------------------------------------------------------
+     19. Section 05 — Interactive Slash Commands & Multi-Agent Explorer
+     ------------------------------------------------------------------------ */
+  const slashLab = DATA.slashCommandsLab;
+  const slashScenariosEl = document.getElementById("slash-scenarios");
+  const slashTabsEl = document.getElementById("slash-mode-tabs");
+  const slashSvgEl = document.getElementById("slash-svg-stage");
+  const slashDetailEl = document.getElementById("slash-detail-panel");
+  const slashPrevBtn = document.getElementById("slash-prev-btn");
+  const slashNextBtn = document.getElementById("slash-next-btn");
+  const slashCounterEl = document.getElementById("slash-counter");
+
+  if (slashLab && Array.isArray(slashLab.modes) && slashTabsEl && slashSvgEl && slashDetailEl) {
+    let activeSlashIdx = 0;
+
+    function renderSlashSvg(modeId) {
+      const defs = `
+        <defs>
+          <marker id="slash-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent-blue)" />
+          </marker>
+          <marker id="slash-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent-green)" />
+          </marker>
+          <marker id="slash-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent-amber)" />
+          </marker>
+          <marker id="slash-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ink-muted)" />
+          </marker>
+        </defs>
+      `;
+
+      if (modeId === "align") {
+        return `
+          <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Fluxo de /plan e /grill-me: você descreve a ideia, o agente entrevista 1 pergunta por vez, escreve o plano e só executa após sua aprovação">
+            ${defs}
+            <text x="370" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">MODO DE ALINHAMENTO · ZERO SURPRESAS ANTES DE MEXER NOS ARQUIVOS</text>
+
+            <!-- Box 1: Você -->
+            <rect x="14" y="64" width="120" height="96" rx="12" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.5" />
+            <text x="74" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">Você</text>
+            <text x="74" y="116" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">Conta a ideia</text>
+            <text x="74" y="133" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">do seu jeito</text>
+
+            <!-- Bidirectional arrows 1 <-> 2 -->
+            <line x1="134" y1="102" x2="158" y2="102" stroke="var(--accent-blue)" stroke-width="2" marker-end="url(#slash-arr-blue)" />
+            <line x1="160" y1="124" x2="136" y2="124" stroke="var(--accent-blue)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#slash-arr-blue)" />
+
+            <!-- Box 2: /grill-me -->
+            <rect x="162" y="64" width="146" height="96" rx="12" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.6" />
+            <rect x="193" y="52" width="84" height="22" rx="11" fill="var(--accent-blue)" />
+            <text x="235" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/grill-me</text>
+            <text x="235" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Entrevista guiada</text>
+            <text x="235" y="117" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">1 pergunta por vez</text>
+            <text x="235" y="134" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">+ opção recomendada</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="308" y1="112" x2="332" y2="112" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#slash-arr-amber)" />
+
+            <!-- Box 3: /plan -->
+            <rect x="336" y="64" width="136" height="96" rx="12" fill="var(--bg-surface)" stroke="var(--accent-amber)" stroke-width="1.6" />
+            <rect x="373" y="52" width="62" height="22" rx="11" fill="var(--accent-amber)" />
+            <text x="404" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/plan</text>
+            <text x="404" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Plano escrito</text>
+            <text x="404" y="117" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Etapas claras para</text>
+            <text x="404" y="134" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">você ler e ajustar</text>
+
+            <!-- Arrow 3 -> Gate -->
+            <line x1="472" y1="112" x2="494" y2="112" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+
+            <!-- Approval Gate -->
+            <rect x="498" y="80" width="88" height="64" rx="12" fill="var(--accent-green)" />
+            <text x="542" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-inverse)">Seu OK ✓</text>
+            <text x="542" y="126" text-anchor="middle" font-size="10.5" fill="var(--ink-inverse)">Botão Aprovar</text>
+
+            <!-- Arrow Gate -> 4 -->
+            <line x1="586" y1="112" x2="606" y2="112" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+
+            <!-- Box 4: Execução -->
+            <rect x="610" y="64" width="116" height="96" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.6" />
+            <text x="668" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Execução</text>
+            <text x="668" y="117" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Cria e altera</text>
+            <text x="668" y="134" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">com segurança</text>
+
+            <!-- Bottom tip pill -->
+            <rect x="42" y="192" width="656" height="34" rx="17" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="1" />
+            <text x="370" y="213" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-secondary)">Combo oficial: escreva /plan /grill-me juntos para entrevistar primeiro e revisar o plano antes de rodar</text>
+          </svg>
+        `;
+      }
+
+      if (modeId === "goal") {
+        return `
+          <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Fluxo do comando /goal: o agente executa, um gancho bloqueia paradas prematuras e verifica provas reais até 100% concluído">
+            ${defs}
+            <text x="370" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">MODO OBJETIVO (/goal) · IMPEDE PARADAS NO MEIO E EXIGE PROVAS REAIS</text>
+
+            <!-- Box 1: Objetivo -->
+            <rect x="16" y="62" width="144" height="92" rx="12" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.6" />
+            <rect x="57" y="50" width="62" height="22" rx="11" fill="var(--accent-blue)" />
+            <text x="88" y="65" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/goal</text>
+            <text x="88" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Objetivo + Prova</text>
+            <text x="88" y="115" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Você diz o que</text>
+            <text x="88" y="132" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">define "pronto"</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="160" y1="108" x2="188" y2="108" stroke="var(--accent-blue)" stroke-width="2" marker-end="url(#slash-arr-blue)" />
+
+            <!-- Box 2: Execução contínua -->
+            <rect x="192" y="62" width="148" height="92" rx="12" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.6" />
+            <text x="266" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Agente trabalha</text>
+            <text x="266" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Edita arquivos, roda</text>
+            <text x="266" y="129" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">testes e corrige falhas</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="340" y1="108" x2="368" y2="108" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#slash-arr-amber)" />
+
+            <!-- Box 3: Auditoria do gancho -->
+            <rect x="372" y="62" width="166" height="92" rx="12" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" stroke-width="1.6" stroke-dasharray="5 3" />
+            <text x="455" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Checagem de Provas</text>
+            <text x="455" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Tentou parar? Confere</text>
+            <text x="455" y="129" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">logs, testes e entregas</text>
+
+            <!-- Loop return arc -->
+            <path d="M 455 154 L 455 202 L 266 202 L 266 158" fill="none" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#slash-arr-amber)" />
+            <rect x="278" y="187" width="166" height="28" rx="14" fill="var(--bg-surface)" stroke="var(--accent-amber)" stroke-width="1.3" />
+            <text x="361" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-amber)">Falta algo? Continua ↻</text>
+
+            <!-- Arrow 3 -> 4 -->
+            <line x1="538" y1="108" x2="572" y2="108" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+            <text x="555" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-green)">OK</text>
+
+            <!-- Box 4: Entrega provada -->
+            <rect x="576" y="62" width="148" height="92" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.6" />
+            <rect x="605" y="50" width="90" height="22" rx="11" fill="var(--accent-green)" />
+            <text x="650" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-inverse)">VERIFICADO ✓</text>
+            <text x="650" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Entrega Completa</text>
+            <text x="650" y="117" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Com evidência real</text>
+            <text x="650" y="134" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">de cada item pedido</text>
+          </svg>
+        `;
+      }
+
+      if (modeId === "swarm") {
+        return `
+          <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Arquitetura do comando /swarm: Coordenador divide a tarefa entre trabalhadores nomeados em paralelo e um @verifier, todos sincronizados num Quadro Compartilhado ao Vivo">
+            ${defs}
+            <!-- Coordinator -->
+            <rect x="16" y="24" width="144" height="92" rx="12" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.8" />
+            <rect x="44" y="13" width="88" height="22" rx="11" fill="var(--accent-blue)" />
+            <text x="88" y="28" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--ink-inverse)">/swarm</text>
+            <text x="88" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Coordenador</text>
+            <text x="88" y="75" text-anchor="middle" font-size="10.8" fill="var(--ink-secondary)">Divide as fatias e</text>
+            <text x="88" y="91" text-anchor="middle" font-size="10.8" fill="var(--ink-secondary)">conversa com você</text>
+
+            <!-- Arrow Coord -> Workers -->
+            <line x1="160" y1="68" x2="184" y2="68" stroke="var(--accent-blue)" stroke-width="2" marker-end="url(#slash-arr-blue)" />
+
+            <!-- Parallel Workers Group Box -->
+            <rect x="188" y="16" width="376" height="104" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="376" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.05em">TRABALHADORES EM PARALELO (SEM COLIDIR ARQUIVOS)</text>
+
+            <!-- Worker 1 -->
+            <rect x="198" y="44" width="110" height="66" rx="9" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.4" />
+            <text x="253" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent-blue)">@textos</text>
+            <text x="253" y="84" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)">Frente A</text>
+            <text x="253" y="99" text-anchor="middle" font-size="10" fill="var(--ink-muted)">Contexto limpo</text>
+
+            <!-- Worker 2 -->
+            <rect x="321" y="44" width="110" height="66" rx="9" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.4" />
+            <text x="376" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent-blue)">@galeria</text>
+            <text x="376" y="84" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)">Frente B</text>
+            <text x="376" y="99" text-anchor="middle" font-size="10" fill="var(--ink-muted)">Contexto limpo</text>
+
+            <!-- Worker 3 -->
+            <rect x="444" y="44" width="110" height="66" rx="9" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.4" />
+            <text x="499" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent-blue)">@mobile</text>
+            <text x="499" y="84" text-anchor="middle" font-size="10.5" fill="var(--ink-secondary)">Frente C</text>
+            <text x="499" y="99" text-anchor="middle" font-size="10" fill="var(--ink-muted)">Contexto limpo</text>
+
+            <!-- Arrow Workers -> Verifier -->
+            <line x1="564" y1="68" x2="584" y2="68" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+
+            <!-- Verifier -->
+            <rect x="588" y="24" width="136" height="92" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.8" />
+            <rect x="615" y="13" width="82" height="22" rx="11" fill="var(--accent-green)" />
+            <text x="656" y="28" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--ink-inverse)">@verifier</text>
+            <text x="656" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Revisor</text>
+            <text x="656" y="75" text-anchor="middle" font-size="10.8" fill="var(--ink-secondary)">Confere mudanças</text>
+            <text x="656" y="91" text-anchor="middle" font-size="10.8" fill="var(--ink-secondary)">e roda os testes ✓</text>
+
+            <!-- Vertical connectors to Shared Board -->
+            <line x1="88" y1="116" x2="88" y2="152" stroke="var(--accent-blue)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#slash-arr-blue)" />
+            <line x1="253" y1="110" x2="253" y2="152" stroke="var(--accent-blue)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#slash-arr-blue)" />
+            <line x1="376" y1="110" x2="376" y2="152" stroke="var(--accent-blue)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#slash-arr-blue)" />
+            <line x1="499" y1="110" x2="499" y2="152" stroke="var(--accent-blue)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#slash-arr-blue)" />
+            <line x1="656" y1="116" x2="656" y2="152" stroke="var(--accent-green)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#slash-arr-green)" />
+
+            <!-- Shared Swarm Board -->
+            <rect x="16" y="156" width="708" height="72" rx="12" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.6" />
+            <rect x="30" y="169" width="218" height="24" rx="12" fill="var(--accent-blue)" />
+            <text x="139" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-inverse)">QUADRO COMPARTILHADO AO VIVO</text>
+            <text x="262" y="185" font-size="11.5" font-weight="700" fill="var(--ink-primary)">Swarm Board · Todo o time conversa com @menções num só lugar</text>
+            <text x="30" y="213" font-size="11.2" fill="var(--ink-secondary)">Você acompanha ao vivo, pode redirecionar pelo Coordenador e quem fica aguardando dorme sem gastar tokens.</text>
+          </svg>
+        `;
+      }
+
+      if (modeId === "boost") {
+        return `
+          <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Fluxo do comando /boost: uma tentativa inicial é desafiada por outro agente que tenta quebrar a solução, corrige e re-testa antes da checagem final">
+            ${defs}
+            <text x="370" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">RACIOCÍNIO PROFUNDO (/boost) · SOLUÇÃO DESAFIADA E RE-TESTADA EM RODADAS</text>
+
+            <!-- Stage 1 -->
+            <rect x="16" y="58" width="150" height="100" rx="12" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.6" />
+            <rect x="57" y="46" width="68" height="22" rx="11" fill="var(--accent-blue)" />
+            <text x="91" y="61" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/boost</text>
+            <text x="91" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">1. Tentativa Inicial</text>
+            <text x="91" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Investiga a causa raiz</text>
+            <text x="91" y="129" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">e cria 1ª solução</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="166" y1="108" x2="188" y2="108" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#slash-arr-amber)" />
+
+            <!-- Stage 2 -->
+            <rect x="192" y="58" width="162" height="100" rx="12" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" stroke-width="1.8" />
+            <text x="273" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">2. Agente Desafiante</text>
+            <text x="273" y="108" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Tenta quebrar a solução</text>
+            <text x="273" y="125" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">com cenários extremos</text>
+            <text x="273" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-amber)">Procura brechas ocultas</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="354" y1="108" x2="376" y2="108" stroke="var(--accent-blue)" stroke-width="2" marker-end="url(#slash-arr-blue)" />
+
+            <!-- Stage 3 -->
+            <rect x="380" y="58" width="156" height="100" rx="12" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.6" />
+            <text x="458" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">3. Corrige &amp; Re-testa</text>
+            <text x="458" y="108" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Fecha todas as falhas</text>
+            <text x="458" y="125" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">encontradas e roda</text>
+            <text x="458" y="142" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">testes reais de novo</text>
+
+            <!-- Challenge loop under 2 & 3 -->
+            <path d="M 458 158 L 458 206 L 273 206 L 273 162" fill="none" stroke="var(--accent-amber)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#slash-arr-amber)" />
+            <rect x="276" y="191" width="180" height="28" rx="14" fill="var(--bg-surface)" stroke="var(--accent-amber)" stroke-width="1.3" />
+            <text x="366" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-amber)">Nova rodada se houver dúvida ↻</text>
+
+            <!-- Arrow 3 -> 4 -->
+            <line x1="536" y1="108" x2="560" y2="108" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+
+            <!-- Stage 4 -->
+            <rect x="564" y="58" width="160" height="100" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.8" />
+            <rect x="598" y="46" width="92" height="22" rx="11" fill="var(--accent-green)" />
+            <text x="644" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-inverse)">ROBUSTO ✓</text>
+            <text x="644" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">4. Checagem Final</text>
+            <text x="644" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Orquestrador confere</text>
+            <text x="644" y="129" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">evidências e entrega</text>
+          </svg>
+        `;
+      }
+
+      /* Default: teamwork */
+      return `
+        <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Arquitetura em 2 fases do comando /teamwork: Fase 1 de entrevista de escopo e aprovação, seguida pela Fase 2 autônoma por marcos com Sentinel, Orchestrator, Explorers, Workers e Auditores independentes">
+          ${defs}
+          <!-- Phase 1 Container -->
+          <rect x="14" y="18" width="194" height="210" rx="12" fill="var(--bg-subtle)" stroke="var(--accent-blue)" stroke-width="1.6" stroke-dasharray="5 3" />
+          <rect x="26" y="28" width="170" height="24" rx="12" fill="var(--accent-blue)" />
+          <text x="111" y="44" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--ink-inverse)">FASE 1 · ALINHAMENTO</text>
+
+          <rect x="26" y="64" width="170" height="62" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <text x="111" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">Entrevista de Escopo</text>
+          <text x="111" y="107" text-anchor="middle" font-size="10.8" fill="var(--ink-secondary)">Define "o quê" e provas</text>
+
+          <line x1="111" y1="126" x2="111" y2="146" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+
+          <rect x="26" y="150" width="170" height="64" rx="10" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.6" />
+          <text x="111" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">Sua Aprovação ✓</text>
+          <text x="111" y="195" text-anchor="middle" font-size="10.8" fill="var(--ink-secondary)">Libera o time autônomo</text>
+
+          <!-- Arrow Phase 1 -> Phase 2 -->
+          <line x1="208" y1="124" x2="232" y2="124" stroke="var(--accent-green)" stroke-width="2.2" marker-end="url(#slash-arr-green)" />
+
+          <!-- Phase 2 Container -->
+          <rect x="236" y="18" width="490" height="210" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <rect x="248" y="28" width="218" height="24" rx="12" fill="var(--accent-green)" />
+          <text x="357" y="44" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--ink-inverse)">FASE 2 · EXECUÇÃO POR MARCOS</text>
+          <text x="712" y="44" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--ink-muted)">Pasta dedicada · Horas ou dias</text>
+
+          <!-- Col A: Management -->
+          <rect x="248" y="66" width="138" height="146" rx="10" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.4" />
+          <text x="317" y="88" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink-primary)">Coordenação</text>
+          <rect x="259" y="99" width="116" height="26" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="317" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent-blue)">Sentinel</text>
+          <rect x="259" y="132" width="116" height="26" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="317" y="149" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent-blue)">Orchestrator</text>
+          <text x="317" y="179" text-anchor="middle" font-size="10.2" fill="var(--ink-secondary)">Divide marcos e</text>
+          <text x="317" y="194" text-anchor="middle" font-size="10.2" fill="var(--ink-secondary)">renova o contexto</text>
+
+          <line x1="386" y1="139" x2="402" y2="139" stroke="var(--accent-blue)" stroke-width="2" marker-end="url(#slash-arr-blue)" />
+
+          <!-- Col B: Execution -->
+          <rect x="406" y="66" width="138" height="146" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="475" y="88" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink-primary)">Execução</text>
+          <rect x="417" y="99" width="116" height="26" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="475" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--ink-primary)">Explorers</text>
+          <rect x="417" y="132" width="116" height="26" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="475" y="149" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--ink-primary)">Workers</text>
+          <text x="475" y="179" text-anchor="middle" font-size="10.2" fill="var(--ink-secondary)">Arquivos exclusivos</text>
+          <text x="475" y="194" text-anchor="middle" font-size="10.2" fill="var(--ink-secondary)">sem conflito</text>
+
+          <line x1="544" y1="139" x2="560" y2="139" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#slash-arr-amber)" />
+
+          <!-- Col C: Adversarial Verification -->
+          <rect x="564" y="66" width="150" height="146" rx="10" fill="var(--accent-amber-soft)" stroke="var(--accent-amber)" stroke-width="1.6" />
+          <text x="639" y="88" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink-primary)">Barreira Auditada</text>
+          <rect x="575" y="99" width="128" height="24" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="639" y="115" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent-amber)">Critic · Challenger</text>
+          <rect x="575" y="129" width="128" height="24" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="639" y="145" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent-green)">Auditor · Success</text>
+          <text x="639" y="177" text-anchor="middle" font-size="10.2" fill="var(--ink-secondary)">Valida testes reais</text>
+          <text x="639" y="192" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--accent-green)">antes de entregar ✓</text>
+        </svg>
+      `;
+    }
+
+    function renderSlashMode(idx, shouldFocusTab) {
+      const modes = slashLab.modes;
+      const clamped = Math.max(0, Math.min(modes.length - 1, idx));
+      activeSlashIdx = clamped;
+      const mode = modes[clamped];
+
+      const tabBtns = Array.from(slashTabsEl.querySelectorAll(".slash-mode-tab"));
+      tabBtns.forEach((btn, i) => {
+        const active = i === clamped;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && shouldFocusTab) {
+          btn.focus();
+        }
+      });
+
+      if (slashScenariosEl) {
+        Array.from(slashScenariosEl.querySelectorAll(".slash-scenario-btn")).forEach((btn) => {
+          const isMatch = btn.dataset.modeId === mode.id;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+      }
+
+      slashSvgEl.innerHTML = renderSlashSvg(mode.id);
+      slashDetailEl.setAttribute("aria-labelledby", `slash-tab-${mode.id}`);
+      slashDetailEl.innerHTML = `
+        <div class="slash-detail-head">
+          <div class="slash-detail-title-wrap">
+            <span class="slash-detail-cmd">${escapeHtml(mode.command)}</span>
+            <h5 class="slash-detail-title">${escapeHtml(mode.shortTitle)}</h5>
+          </div>
+          <div class="slash-detail-badges">
+            <span class="gemini-hub-tier ${escapeHtml(mode.tierType)}">${escapeHtml(mode.tierLabel)}</span>
+            <span class="slash-quota-pill">${escapeHtml(mode.quotaNote)}</span>
+          </div>
+        </div>
+
+        <p class="slash-analogy-line">${escapeHtml(mode.analogy)}</p>
+        <p class="slash-detail-summary">${escapeHtml(mode.summary)}</p>
+
+        <ol class="slash-steps-mini">
+          ${mode.howItWorks
+            .map(
+              (step, sIdx) => `
+            <li>
+              <span class="slash-step-badge" aria-hidden="true">${sIdx + 1}</span>
+              <span>${escapeHtml(step)}</span>
+            </li>
+          `
+            )
+            .join("")}
+        </ol>
+
+        <div class="instr-dodont-grid">
+          <div class="instr-dodont-card is-do">
+            <span class="instr-dodont-label">✓ Quando vale muito a pena usar</span>
+            <ul>
+              ${mode.bestWhen.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="instr-dodont-card is-dont">
+            <span class="instr-dodont-label">✕ Quando basta um modo mais simples</span>
+            <ul>
+              ${mode.skipWhen.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="slash-prompt-box">
+          <div class="slash-prompt-top">
+            <span class="slash-prompt-label">${escapeHtml(mode.exampleLabel)}</span>
+            <div class="slash-prompt-actions">
+              <a class="era-ref-chip" href="${escapeHtml(mode.docUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mode.docLabel)}</a>
+              <button type="button" class="copy-btn trick-copy-mini" id="slash-copy-btn">Copiar prompt</button>
+            </div>
+          </div>
+          <pre class="slash-prompt-code" id="slash-prompt-code">${escapeHtml(mode.examplePrompt)}</pre>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById("slash-copy-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          copyTextWithFeedback(mode.examplePrompt, copyBtn);
+        });
+      }
+
+      if (slashCounterEl) {
+        slashCounterEl.textContent = `Modo ${clamped + 1} de ${modes.length} · ${mode.command}`;
+      }
+      if (slashPrevBtn) {
+        slashPrevBtn.disabled = clamped === 0;
+      }
+      if (slashNextBtn) {
+        slashNextBtn.disabled = clamped === modes.length - 1;
+      }
+    }
+
+    if (slashScenariosEl && Array.isArray(slashLab.scenarios)) {
+      slashScenariosEl.innerHTML = slashLab.scenarios
+        .map(
+          (sc) => `
+        <button type="button" class="slash-scenario-btn" data-mode-id="${escapeHtml(sc.modeId)}" aria-pressed="false">
+          ${escapeHtml(sc.label)}
+        </button>
+      `
+        )
+        .join("");
+
+      slashScenariosEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".slash-scenario-btn");
+        if (!btn) return;
+        const foundIdx = slashLab.modes.findIndex((m) => m.id === btn.dataset.modeId);
+        if (foundIdx !== -1) {
+          renderSlashMode(foundIdx, false);
+        }
+      });
+    }
+
+    slashTabsEl.innerHTML = slashLab.modes
+      .map(
+        (m, i) => `
+      <button
+        type="button"
+        class="slash-mode-tab"
+        id="slash-tab-${escapeHtml(m.id)}"
+        role="tab"
+        aria-selected="${i === 0}"
+        aria-controls="slash-detail-panel"
+        tabindex="${i === 0 ? "0" : "-1"}"
+        data-slash-idx="${i}"
+      >
+        <span class="slash-tab-cmd">${escapeHtml(m.command)}</span>
+        <span class="slash-tab-title">${escapeHtml(m.shortTitle)}</span>
+        <span class="slash-tab-tier ${escapeHtml(m.tierType)}">${escapeHtml(m.tierLabel)}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    slashTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".slash-mode-tab");
+      if (!btn || btn.dataset.slashIdx === undefined) return;
+      renderSlashMode(Number(btn.dataset.slashIdx), false);
+    });
+
+    bindTablistKeyboard(slashTabsEl, ".slash-mode-tab", (_target, nextIdx) => {
+      renderSlashMode(nextIdx, true);
+    });
+
+    if (slashPrevBtn) {
+      slashPrevBtn.addEventListener("click", () => renderSlashMode(activeSlashIdx - 1, false));
+    }
+    if (slashNextBtn) {
+      slashNextBtn.addEventListener("click", () => renderSlashMode(activeSlashIdx + 1, false));
+    }
+
+    renderSlashMode(0, false);
+  }
+
   /* Cross-links: open specific instruction layer or <details> accordion when jumped to */
   document.addEventListener("click", (e) => {
     const layerLink = e.target.closest("a[data-open-layer]");

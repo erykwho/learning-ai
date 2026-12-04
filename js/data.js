@@ -738,9 +738,29 @@ window.GUIDE_DATA = {
       def: "Painel lateral usado em ferramentas como Antigravity e Claude para exibir planos, documentos, tabelas e prévias interativas separados da conversa."
     },
     {
-      term: "Comandos com barra (/plan, /grill-me, /learn)",
+      term: "Comandos com barra (/plan, /grill-me, /goal, /swarm, /teamwork)",
       category: "Agentes",
-      def: "Atalhos digitados no início da mensagem no Antigravity para guiar o agente: /plan planeja antes, /grill-me entrevista você, /learn transforma correções da conversa em Regras ou Skills e /<skill> aciona uma Skill."
+      def: "Atalhos digitados com '/' no início da mensagem no Antigravity que definem como o agente organiza o trabalho: alinhar (/plan, /grill-me), persistir até provar (/goal), testar no navegador (/browser), memorizar regras (/learn) ou acionar times multi-agentes (/swarm, /boost, /teamwork)."
+    },
+    {
+      term: "/goal (Modo Objetivo)",
+      category: "Agentes",
+      def: "Comando com barra para tarefas longas e autônomas: impede o agente de parar na metade e exige checagem com provas reais (arquivos, testes e logs) antes de encerrar."
+    },
+    {
+      term: "/swarm (Enxame de Agentes)",
+      category: "Agentes",
+      def: "Comando multi-agente em que um coordenador divide uma tarefa ampla em partes independentes entre trabalhadores nomeados e um revisor (@verifier), conversando ao vivo num quadro compartilhado (disponível em todos os planos)."
+    },
+    {
+      term: "/boost (Raciocínio Profundo)",
+      category: "Agentes",
+      def: "Comando multi-agente para problemas difíceis (bugs teimosos ou lógica complexa): agentes seguintes tentam quebrar a tentativa anterior, corrigem falhas e re-testam antes de entregar (planos pagos)."
+    },
+    {
+      term: "/teamwork (Time de Agentes)",
+      category: "Agentes",
+      def: "Comando para projetos grandes de horas ou dias em 2 fases: entrevista de escopo primeiro, seguida de execução autônoma por marcos com papéis especializados (Orchestrator, Workers e Auditores independentes; planos pagos)."
     },
     {
       term: "MCP (Model Context Protocol)",
@@ -1905,5 +1925,193 @@ description: Revisa textos e e-mails deixando a leitura clara e sem jargão. Use
       example: "https://meusite.com.br 🔒  →  Conexão criptografada e site carregado em menos de 1 segundo!",
       tip: "Se aparecer \"Não seguro\" nos primeiros minutos após configurar um domínio novo, não se assuste: o certificado HTTPS automático só finaliza assim que o DNS termina de propagar."
     }
-  ]
+  ],
+
+  /* Section 05 — Interactive Slash Commands & Multi-Agent Explorer */
+  slashCommandsLab: {
+    scenarios: [
+      {
+        id: "vague-idea",
+        label: "Ideia ainda vaga / quero aprovar antes",
+        modeId: "align"
+      },
+      {
+        id: "finish-all",
+        label: "Tarefa longa: não quero que pare no meio",
+        modeId: "goal"
+      },
+      {
+        id: "parallel-parts",
+        label: "Trabalho grande com partes separadas",
+        modeId: "swarm"
+      },
+      {
+        id: "tough-bug",
+        label: "Problema difícil / bug que teima em voltar",
+        modeId: "boost"
+      },
+      {
+        id: "big-project",
+        label: "Projeto gigante (horas/dias) com auditoria",
+        modeId: "teamwork"
+      }
+    ],
+    modes: [
+      {
+        id: "align",
+        command: "/plan e /grill-me",
+        shortTitle: "Alinhar antes de agir",
+        levelTag: "Nível 1 · Base segura",
+        tierLabel: "Todos os planos",
+        tierType: "is-free",
+        quotaNote: "Cota normal (1 agente)",
+        analogy: "Analogia: medir duas vezes antes de cortar a madeira",
+        summary:
+          "Antes de o agente sair alterando arquivos ou criando telas no escuro, /grill-me faz uma entrevista com 1 pergunta simples por vez (já trazendo uma opção recomendada), e /plan escreve o roteiro completo para você clicar em Aprovar. Dica de ouro: você pode combinar os dois juntos digitando /plan /grill-me!",
+        howItWorks: [
+          "Com /grill-me, o agente lê o projeto primeiro e só pergunta o que depende da sua decisão — uma pergunta de cada vez.",
+          "Com /plan, ele cria um plano escrito e revisável (Implementation Plan) e pausa esperando sua aprovação explícita.",
+          "Combinando /plan /grill-me, você alinha todas as escolhas e ainda revisa o plano antes de qualquer mudança real."
+        ],
+        bestWhen: [
+          "Você sabe o resultado que quer, mas ainda não definiu visual, campos ou regras.",
+          "Vai mexer em algo importante (planilha real, site publicado ou reforma grande) e quer aprovar antes.",
+          "É a sua primeira vez usando o Antigravity num projeto novo."
+        ],
+        skipWhen: [
+          "Pedidos minúsculos e óbvios (ex.: \"mude o título para azul\" ou \"corrija esse erro de português\").",
+          "Perguntas rápidas de tira-dúvida — aí basta conversar normalmente sem barra."
+        ],
+        exampleLabel: "Exemplo pronto para copiar (combo /plan /grill-me):",
+        examplePrompt:
+          "/plan /grill-me Quero criar uma página simples em português para minha pequena loja mostrar o catálogo de produtos e um botão de pedido no WhatsApp.\nMe faça perguntas simples uma de cada vez para alinharmos o visual e depois monte o plano antes de criar os arquivos.",
+        docLabel: "Docs oficiais: /grill-me ↗",
+        docUrl: "https://antigravity.google/docs/commands/grill-me/"
+      },
+      {
+        id: "goal",
+        command: "/goal",
+        shortTitle: "Ir até o fim com provas",
+        levelTag: "Nível 2 · Autonomia focada",
+        tierLabel: "Todos os planos",
+        tierType: "is-free",
+        quotaNote: "Cota moderada (roda vários turnos sozinho)",
+        analogy: "Analogia: entregador obstinado que só assina o recibo com tudo conferido",
+        summary:
+          "No modo normal, o agente pode parar no meio de uma tarefa grande e avisar \"já fiz metade, quer que eu continue?\". Com /goal, o Antigravity bloqueia paradas prematuras: o agente continua trabalhando, testando e corrigindo erros sozinho até comprovar com evidências reais que 100% do pedido foi cumprido.",
+        howItWorks: [
+          "Você descreve o objetivo final e o critério claro de pronto (ex.: \"todos os links conferidos e zero erros no mobile\").",
+          "Sempre que o agente tenta encerrar cedo demais, o Harness devolve o trabalho pedindo uma auditoria do que ainda falta.",
+          "Ele só conclui quando consegue apontar provas reais (arquivos prontos, testes passando, prints) — ou se você pedir para parar."
+        ],
+        bestWhen: [
+          "Tarefas longas e repetitivas (ex.: revisar 15 páginas, padronizar tabelas ou rodar uma bateria inteira de correções).",
+          "Você quer deixar o agente rodando na nuvem enquanto faz outra coisa e voltar com tudo conferido.",
+          "Depois de aprovar um /plan grande e querer que ele execute todas as etapas sem te interromper a cada passo."
+        ],
+        skipWhen: [
+          "O pedido ainda está vago — sem critério claro de \"pronto\", o agente pode gastar tempo indo pelo caminho errado.",
+          "Você quer palpitar no meio do caminho passo a passo (aí o modo normal ou /plan é melhor)."
+        ],
+        exampleLabel: "Exemplo pronto para copiar (/goal):",
+        examplePrompt:
+          "/goal Revise todas as páginas do meu site de receitas, corrija erros de acentuação em português, confirme que nenhuma imagem está quebrada e teste o visual em tela de celular (390px) até tudo ficar sem erros.",
+        docLabel: "Docs oficiais: /goal ↗",
+        docUrl: "https://antigravity.google/docs/commands/goal/"
+      },
+      {
+        id: "swarm",
+        command: "/swarm",
+        shortTitle: "Enxame paralelo no quadro",
+        levelTag: "Nível 3 · Multi-agentes",
+        tierLabel: "Todos os planos · Preview",
+        tierType: "is-free",
+        quotaNote: "Usa cota mais rápido (vários agentes em paralelo)",
+        analogy: "Analogia: mutirão coordenado com quadro de recados ao vivo e um revisor conferindo tudo",
+        summary:
+          "Quando uma tarefa é ampla e se divide de forma limpa em pedaços independentes, /swarm transforma sua conversa num Coordenador que contrata vários agentes nomeados trabalhando ao mesmo tempo (ex.: @layout, @textos, @testes) mais um @verifier dedicado que revisa e testa o trabalho dos colegas — tudo visível num quadro ao vivo (Swarm Board) onde você pode acompanhar e redirecionar.",
+        howItWorks: [
+          "O Coordenador divide a tarefa em fatias que não colidem (cada agente cuida dos seus arquivos ou perguntas).",
+          "Todos postam avanços, dúvidas e resultados no mesmo Quadro Compartilhado — quem fica ocioso \"dorme\" sem gastar tokens.",
+          "Um agente @verifier confere as mudanças e roda os testes antes de o Coordenador te entregar o resultado final."
+        ],
+        bestWhen: [
+          "O trabalho tem várias frentes separadas (ex.: criar 3 seções diferentes, investigar 3 hipóteses ou corrigir vários módulos ao mesmo tempo).",
+          "Você quer ganhar velocidade em paralelo e ter um segundo agente revisando o que foi feito antes de te mostrar.",
+          "Você quer acompanhar o painel ao vivo e poder ajustar o rumo conversando com o Coordenador."
+        ],
+        skipWhen: [
+          "A tarefa é pequena ou tudo depende do mesmo arquivo (vários agentes no mesmo lugar mais atrapalham do que ajudam).",
+          "Você está economizando cota semanal — cada trabalhador do enxame é um agente próprio consumindo tokens."
+        ],
+        exampleLabel: "Exemplo pronto para copiar (/swarm):",
+        examplePrompt:
+          "/swarm Quero melhorar meu site de portfólio em 3 frentes paralelas: um agente cuida dos textos da página Sobre, outro cria a galeria de projetos com filtro por categoria e um terceiro ajusta a versão mobile. Coloque um @verifier para testar tudo no navegador antes de concluir.",
+        docLabel: "Docs oficiais: /swarm ↗",
+        docUrl: "https://antigravity.google/docs/swarm/"
+      },
+      {
+        id: "boost",
+        command: "/boost",
+        shortTitle: "Desafio profundo em rodadas",
+        levelTag: "Nível 3 · Multi-agentes",
+        tierLabel: "Planos pagos",
+        tierType: "is-pro",
+        quotaNote: "Maior consumo por tarefa (rodadas de desafio)",
+        analogy: "Analogia: junta médica onde um especialista propõe a cura e outro tenta achar falhas no diagnóstico",
+        summary:
+          "Nem todo problema precisa de paralelismo — às vezes o problema é simplesmente difícil. Quando um bug misterioso teima em voltar ou uma regra de cálculo/automação está dando errado na primeira tentativa, /boost aciona uma esteira de raciocínio profundo: um agente resolve, outro agente tenta quebrar aquela solução com casos difíceis, corrige as brechas e re-testa tudo.",
+        howItWorks: [
+          "Começa imediatamente (sem entrevista longa): decide se o foco é investigar a causa raiz ou implementar uma solução robusta.",
+          "Um agente faz a primeira versão e roda testes; agentes seguintes revisam de forma independente tentando quebrar e melhorar o resultado.",
+          "Antes de responder, o orquestrador principal confere as evidências reais contra cada exigência do seu pedido."
+        ],
+        bestWhen: [
+          "Um erro estranho continua acontecendo mesmo depois de você tentar corrigir no modo normal.",
+          "Cálculos críticos, regras financeiras, integrações delicadas ou problemas de desempenho onde um detalhe escondido estraga tudo.",
+          "Você quer máxima confiabilidade num problema bem concentrado, sem precisar dividir o projeto inteiro."
+        ],
+        skipWhen: [
+          "Tarefas rotineiras, criação de textos ou telas simples (seria usar um canhão para acertar um prego).",
+          "A tarefa é ampla e divisível em partes independentes — nesse caso, /swarm é mais rápido e adequado."
+        ],
+        exampleLabel: "Exemplo pronto para copiar (/boost):",
+        examplePrompt:
+          "/boost A planilha/calculadora de comissões do meu app está fechando com diferença de centavos quando há desconto parcelado e frete grátis ao mesmo tempo. Investigue a causa raiz, teste cenários extremos e corrija garantindo que todos os cálculos batam exatamente.",
+        docLabel: "Docs oficiais: /boost ↗",
+        docUrl: "https://antigravity.google/docs/boost/"
+      },
+      {
+        id: "teamwork",
+        command: "/teamwork",
+        shortTitle: "Time completo por etapas",
+        levelTag: "Nível 3 · Projetos longos",
+        tierLabel: "Planos pagos",
+        tierType: "is-pro",
+        quotaNote: "Alto consumo (time completo por horas ou dias)",
+        analogy: "Analogia: construtora completa com arquiteto, engenheiros por setor e fiscais independentes em cada andar",
+        summary:
+          "Feito para projetos grandes demais para uma única conversa (de horas a dias). O /teamwork funciona em 2 fases: primeiro entrevista você para definir o \"o quê\" e os critérios de sucesso; depois de aprovado, um time inteiro trabalha de forma autônoma por marcos (milestones), com arquivos exclusivos por trabalhador e uma barreira rígida de auditores independentes antes de cada entrega.",
+        howItWorks: [
+          "Fase 1 (Entrevista de Escopo): o agente faz perguntas para fechar objetivo, requisitos e como provar o sucesso, gerando um artefato para sua aprovação.",
+          "Fase 2 (Execução Autônoma): o Sentinel e o Project Orchestrator dividem o projeto em marcos e delegam para Explorers (pesquisa) e Workers (execução sem conflito de arquivos).",
+          "Barreira de Qualidade: agentes independentes (Critic, Challenger, Auditor e Success Auditor) tentam quebrar e conferem testes reais antes de finalizar."
+        ],
+        bestWhen: [
+          "Projetos grandes com várias etapas (ex.: migrar um sistema inteiro, construir um aplicativo completo com testes ou conduzir pesquisa profunda).",
+          "Você quer definir bem os objetivos no começo, aprovar o escopo e deixar a equipe tocar o projeto de ponta a ponta com auditoria.",
+          "Trabalhos em que a conversa normal ficaria gigante e perderia o fio da meada."
+        ],
+        skipWhen: [
+          "Qualquer tarefa que resolve em 5 a 20 minutos — use o modo normal, /plan ou /swarm.",
+          "Quando você quer ajustar o visual de forma bem interativa a cada 2 minutos."
+        ],
+        exampleLabel: "Exemplo pronto para copiar (/teamwork):",
+        examplePrompt:
+          "/teamwork Quero construir um sistema completo de controle financeiro familiar com cadastro de receitas/despesas, categorias personalizáveis, gráficos mensais, importação de extrato CSV e testes automáticos garantindo que os saldos nunca fiquem errados.",
+        docLabel: "Docs oficiais: /teamwork ↗",
+        docUrl: "https://antigravity.google/docs/teamwork/"
+      }
+    ]
+  }
 };
