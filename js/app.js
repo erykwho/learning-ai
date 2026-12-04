@@ -3295,61 +3295,98 @@
         </defs>
       `;
 
-      if (modeId === "align") {
+      if (modeId === "grill-me") {
         return `
-          <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Fluxo de /plan e /grill-me: você descreve a ideia, o agente entrevista 1 pergunta por vez, escreve o plano e só executa após sua aprovação">
+          <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Fluxo do comando /grill-me: você conta a ideia aberta, o agente lê o projeto e entrevista você com 1 pergunta por vez com opção recomendada, e depois executa com tudo alinhado">
             ${defs}
-            <text x="370" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">MODO DE ALINHAMENTO · ZERO SURPRESAS ANTES DE MEXER NOS ARQUIVOS</text>
+            <text x="370" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">ENTREVISTA GUIADA (/grill-me) · TIRA DÚVIDAS ANTES DE SAIR CHUTANDO</text>
 
             <!-- Box 1: Você -->
-            <rect x="14" y="64" width="120" height="96" rx="12" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.5" />
-            <text x="74" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">Você</text>
-            <text x="74" y="116" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">Conta a ideia</text>
-            <text x="74" y="133" text-anchor="middle" font-size="11.5" fill="var(--ink-secondary)">do seu jeito</text>
+            <rect x="16" y="62" width="138" height="94" rx="12" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.6" />
+            <text x="85" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">Você</text>
+            <text x="85" y="114" text-anchor="middle" font-size="11.2" fill="var(--ink-secondary)">Ideia aberta ou</text>
+            <text x="85" y="131" text-anchor="middle" font-size="11.2" fill="var(--ink-secondary)">ainda em rascunho</text>
 
             <!-- Bidirectional arrows 1 <-> 2 -->
-            <line x1="134" y1="102" x2="158" y2="102" stroke="var(--accent-blue)" stroke-width="2" marker-end="url(#slash-arr-blue)" />
-            <line x1="160" y1="124" x2="136" y2="124" stroke="var(--accent-blue)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#slash-arr-blue)" />
+            <line x1="154" y1="99" x2="184" y2="99" stroke="var(--accent-blue)" stroke-width="2" marker-end="url(#slash-arr-blue)" />
+            <line x1="186" y1="121" x2="156" y2="121" stroke="var(--accent-blue)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#slash-arr-blue)" />
 
             <!-- Box 2: /grill-me -->
-            <rect x="162" y="64" width="146" height="96" rx="12" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.6" />
-            <rect x="193" y="52" width="84" height="22" rx="11" fill="var(--accent-blue)" />
-            <text x="235" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/grill-me</text>
-            <text x="235" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Entrevista guiada</text>
-            <text x="235" y="117" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">1 pergunta por vez</text>
-            <text x="235" y="134" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">+ opção recomendada</text>
+            <rect x="188" y="62" width="178" height="94" rx="12" fill="var(--bg-surface)" stroke="var(--accent-blue)" stroke-width="1.8" />
+            <rect x="234" y="50" width="86" height="22" rx="11" fill="var(--accent-blue)" />
+            <text x="277" y="65" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/grill-me</text>
+            <text x="277" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">1 pergunta por vez</text>
+            <text x="277" y="115" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Lê o projeto antes e já traz</text>
+            <text x="277" y="132" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">uma opção (Recomendada)</text>
 
             <!-- Arrow 2 -> 3 -->
-            <line x1="308" y1="112" x2="332" y2="112" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#slash-arr-amber)" />
+            <line x1="366" y1="109" x2="394" y2="109" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
 
-            <!-- Box 3: /plan -->
-            <rect x="336" y="64" width="136" height="96" rx="12" fill="var(--bg-surface)" stroke="var(--accent-amber)" stroke-width="1.6" />
-            <rect x="373" y="52" width="62" height="22" rx="11" fill="var(--accent-amber)" />
-            <text x="404" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/plan</text>
-            <text x="404" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Plano escrito</text>
-            <text x="404" y="117" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Etapas claras para</text>
-            <text x="404" y="134" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">você ler e ajustar</text>
+            <!-- Box 3: Alinhamento -->
+            <rect x="398" y="62" width="144" height="94" rx="12" fill="var(--bg-subtle)" stroke="var(--accent-green)" stroke-width="1.5" />
+            <text x="470" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Tudo Alinhado ✓</text>
+            <text x="470" y="115" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Visual, regras e</text>
+            <text x="470" y="132" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">detalhes decididos</text>
 
-            <!-- Arrow 3 -> Gate -->
-            <line x1="472" y1="112" x2="494" y2="112" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
-
-            <!-- Approval Gate -->
-            <rect x="498" y="80" width="88" height="64" rx="12" fill="var(--accent-green)" />
-            <text x="542" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-inverse)">Seu OK ✓</text>
-            <text x="542" y="126" text-anchor="middle" font-size="10.5" fill="var(--ink-inverse)">Botão Aprovar</text>
-
-            <!-- Arrow Gate -> 4 -->
-            <line x1="586" y1="112" x2="606" y2="112" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+            <!-- Arrow 3 -> 4 -->
+            <line x1="542" y1="109" x2="570" y2="109" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
 
             <!-- Box 4: Execução -->
-            <rect x="610" y="64" width="116" height="96" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.6" />
-            <text x="668" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Execução</text>
-            <text x="668" y="117" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Cria e altera</text>
-            <text x="668" y="134" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">com segurança</text>
+            <rect x="574" y="62" width="150" height="94" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.6" />
+            <text x="649" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Execução Certeira</text>
+            <text x="649" y="115" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Constrói exatamente</text>
+            <text x="649" y="132" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">o que vocês fecharam</text>
 
-            <!-- Bottom tip pill -->
-            <rect x="42" y="192" width="656" height="34" rx="17" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="1" />
-            <text x="370" y="213" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-secondary)">Combo oficial: escreva /plan /grill-me juntos para entrevistar primeiro e revisar o plano antes de rodar</text>
+            <!-- Bottom bonus tip pill -->
+            <rect x="56" y="190" width="628" height="34" rx="17" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="1" />
+            <text x="370" y="211" text-anchor="middle" font-size="11.3" font-weight="600" fill="var(--ink-secondary)">Dica extra: quer também aprovar um plano escrito depois da entrevista? Combine /plan /grill-me</text>
+          </svg>
+        `;
+      }
+
+      if (modeId === "plan") {
+        return `
+          <svg class="slash-arch-svg" viewBox="0 0 740 245" role="img" aria-label="Fluxo do comando /plan: o agente explora o projeto sem alterar arquivos, escreve o Plano de Implementação revisável e pausa esperando sua aprovação antes de executar">
+            ${defs}
+            <text x="370" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">PLANEJAMENTO ANTES DE AGIR (/plan) · PAUSA OBRIGATÓRIA PARA SEU OK</text>
+
+            <!-- Box 1: Exploração segura -->
+            <rect x="14" y="62" width="144" height="94" rx="12" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.5" />
+            <text x="86" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">1. Explora Primeiro</text>
+            <text x="86" y="114" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Lê arquivos e dados</text>
+            <text x="86" y="131" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">sem alterar nada</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="158" y1="109" x2="184" y2="109" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#slash-arr-amber)" />
+
+            <!-- Box 2: /plan -->
+            <rect x="188" y="62" width="166" height="94" rx="12" fill="var(--bg-surface)" stroke="var(--accent-amber)" stroke-width="1.8" />
+            <rect x="239" y="50" width="64" height="22" rx="11" fill="var(--accent-amber)" />
+            <text x="271" y="65" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--ink-inverse)">/plan</text>
+            <text x="271" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">2. Plano Escrito</text>
+            <text x="271" y="115" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Mostra o roteiro e</text>
+            <text x="271" y="132" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">aceita seus comentários</text>
+
+            <!-- Arrow 2 -> Gate -->
+            <line x1="354" y1="109" x2="380" y2="109" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+
+            <!-- Approval Gate -->
+            <rect x="384" y="74" width="136" height="70" rx="12" fill="var(--accent-green)" />
+            <text x="452" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-inverse)">3. Seu OK ✓</text>
+            <text x="452" y="124" text-anchor="middle" font-size="10.8" fill="var(--ink-inverse)">Clica em Aprovar</text>
+
+            <!-- Arrow Gate -> 4 -->
+            <line x1="520" y1="109" x2="546" y2="109" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#slash-arr-green)" />
+
+            <!-- Box 4: Execução -->
+            <rect x="550" y="62" width="174" height="94" rx="12" fill="var(--accent-green-soft)" stroke="var(--accent-green)" stroke-width="1.6" />
+            <text x="637" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-primary)">4. Execução Segura</text>
+            <text x="637" y="114" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Segue o plano aprovado</text>
+            <text x="637" y="131" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">passo a passo e valida</text>
+
+            <!-- Bottom bonus tip pill -->
+            <rect x="64" y="190" width="612" height="34" rx="17" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="1" />
+            <text x="370" y="211" text-anchor="middle" font-size="11.3" font-weight="600" fill="var(--ink-secondary)">Com /plan, o agente sempre pausa para sua aprovação antes de mexer em qualquer arquivo</text>
           </svg>
         `;
       }

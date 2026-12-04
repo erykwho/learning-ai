@@ -1932,8 +1932,13 @@ description: Revisa textos e e-mails deixando a leitura clara e sem jargão. Use
     scenarios: [
       {
         id: "vague-idea",
-        label: "Ideia ainda vaga / quero aprovar antes",
-        modeId: "align"
+        label: "Ideia ainda vaga / não sei os detalhes",
+        modeId: "grill-me"
+      },
+      {
+        id: "review-plan",
+        label: "Já sei o que quero, mas quero aprovar o plano antes",
+        modeId: "plan"
       },
       {
         id: "finish-all",
@@ -1958,35 +1963,66 @@ description: Revisa textos e e-mails deixando a leitura clara e sem jargão. Use
     ],
     modes: [
       {
-        id: "align",
-        command: "/plan e /grill-me",
-        shortTitle: "Alinhar antes de agir",
-        levelTag: "Nível 1 · Base segura",
+        id: "grill-me",
+        command: "/grill-me",
+        shortTitle: "Entrevista 1 pergunta por vez",
+        levelTag: "Nível 1 · Tirar dúvidas",
         tierLabel: "Todos os planos",
         tierType: "is-free",
         quotaNote: "Cota normal (1 agente)",
-        analogy: "Analogia: medir duas vezes antes de cortar a madeira",
+        analogy: "Analogia: um arquiteto que faz perguntas simples antes de começar o desenho",
         summary:
-          "Antes de o agente sair alterando arquivos ou criando telas no escuro, /grill-me faz uma entrevista com 1 pergunta simples por vez (já trazendo uma opção recomendada), e /plan escreve o roteiro completo para você clicar em Aprovar. Dica de ouro: você pode combinar os dois juntos digitando /plan /grill-me!",
+          "Ideal quando você sabe o objetivo, mas ainda tem decisões em aberto (visual, campos, regras). Em vez de sair chutando o que você queria, o agente investiga o que já existe no projeto e entrevista você com 1 pergunta simples por vez — sempre sugerindo uma opção recomendada para facilitar sua escolha. Dica extra: se além da entrevista você quiser aprovar um plano escrito antes de mudar arquivos, dá para combinar os dois digitando /plan /grill-me.",
         howItWorks: [
-          "Com /grill-me, o agente lê o projeto primeiro e só pergunta o que depende da sua decisão — uma pergunta de cada vez.",
-          "Com /plan, ele cria um plano escrito e revisável (Implementation Plan) e pausa esperando sua aprovação explícita.",
-          "Combinando /plan /grill-me, você alinha todas as escolhas e ainda revisa o plano antes de qualquer mudança real."
+          "O agente lê primeiro os arquivos do projeto para não te fazer perguntas que ele mesmo já consegue descobrir.",
+          "Faz 1 pergunta por vez com opções prontas (a primeira marcada como Recomendada) e campo livre se você quiser responder do seu jeito.",
+          "Assim que todas as decisões ficam alinhadas, ele segue em frente com a tarefa usando exatamente suas respostas."
         ],
         bestWhen: [
-          "Você sabe o resultado que quer, mas ainda não definiu visual, campos ou regras.",
-          "Vai mexer em algo importante (planilha real, site publicado ou reforma grande) e quer aprovar antes.",
-          "É a sua primeira vez usando o Antigravity num projeto novo."
+          "Sua ideia ainda está em rascunho e você quer ajuda para fechar os detalhes sem escrever um texto gigante.",
+          "Existem escolhas de visual, estrutura ou funcionamento que você ainda não decidiu.",
+          "Quer testar sua própria ideia deixando o agente apontar lacunas que você talvez não tenha pensado."
         ],
         skipWhen: [
-          "Pedidos minúsculos e óbvios (ex.: \"mude o título para azul\" ou \"corrija esse erro de português\").",
-          "Perguntas rápidas de tira-dúvida — aí basta conversar normalmente sem barra."
+          "Você já detalhou tudo o que quer e só precisa ver o passo a passo antes de aprovar (aí use /plan direto).",
+          "Pedidos minúsculos e óbvios (ex.: \"aumente a fonte do título\")."
         ],
-        exampleLabel: "Exemplo pronto para copiar (combo /plan /grill-me):",
+        exampleLabel: "Exemplo pronto para copiar (/grill-me):",
         examplePrompt:
-          "/plan /grill-me Quero criar uma página simples em português para minha pequena loja mostrar o catálogo de produtos e um botão de pedido no WhatsApp.\nMe faça perguntas simples uma de cada vez para alinharmos o visual e depois monte o plano antes de criar os arquivos.",
+          "/grill-me Quero criar uma página simples em português para minha pequena loja mostrar os produtos e receber pedidos pelo WhatsApp. Me faça perguntas simples uma de cada vez para fecharmos o visual e os campos antes de montar.",
         docLabel: "Docs oficiais: /grill-me ↗",
         docUrl: "https://antigravity.google/docs/commands/grill-me/"
+      },
+      {
+        id: "plan",
+        command: "/plan",
+        shortTitle: "Plano escrito antes de agir",
+        levelTag: "Nível 1 · Aprovar antes",
+        tierLabel: "Todos os planos",
+        tierType: "is-free",
+        quotaNote: "Cota normal (1 agente)",
+        analogy: "Analogia: revisar o orçamento e a planta da reforma antes de quebrar a primeira parede",
+        summary:
+          "Enquanto uma mensagem comum já faz o agente editar arquivos imediatamente, /plan cria uma fase dedicada de planejamento: o agente explora o projeto sem alterar nada, escreve um Plano de Implementação revisável (Implementation Plan) e pausa esperando você comentar, pedir ajustes ou clicar em Aprovar (Proceed). Dica extra: se o pedido ainda estiver muito aberto, comece com /grill-me — ou combine /plan /grill-me na mesma mensagem.",
+        howItWorks: [
+          "O agente pesquisa arquivos, planilhas e dependências do projeto sem modificar absolutamente nada ainda.",
+          "Gera um artefato de Plano escrito mostrando exatamente o que vai criar, alterar e como vai testar.",
+          "Fica pausado esperando sua revisão — você pode comentar pontos específicos para ajustar ou clicar em Aprovar para liberar a execução."
+        ],
+        bestWhen: [
+          "Você já sabe o que quer, mas vai mexer em algo importante (site no ar, planilha real ou reforma em vários arquivos).",
+          "Quer conferir a estratégia do agente e garantir que ele escolheu o caminho mais simples antes de editar código.",
+          "Quer ter controle total com pausa obrigatória antes de qualquer mudança real."
+        ],
+        skipWhen: [
+          "Sua ideia ainda está bem vaga e cheia de decisões em aberto (aí /grill-me destrava melhor primeiro).",
+          "Ajustes bem pequenos e rápidos de uma linha ou cor."
+        ],
+        exampleLabel: "Exemplo pronto para copiar (/plan):",
+        examplePrompt:
+          "/plan Quero adicionar modo escuro e um campo de busca na minha página de catálogo de receitas, mantendo o visual simples. Explique seu plano passo a passo e aguarde minha aprovação antes de editar os arquivos.",
+        docLabel: "Docs oficiais: /plan ↗",
+        docUrl: "https://antigravity.google/docs/plan/"
       },
       {
         id: "goal",

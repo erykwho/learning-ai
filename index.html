@@ -1353,12 +1353,11 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
             <span class="slash-level-kicker">Nível 1 · Alinhar antes de agir</span>
             <h4>Zero surpresas no começo</h4>
             <p>
-              Faz o agente esclarecer dúvidas e escrever o plano antes de tocar nos seus arquivos — evitando retrabalho logo na saída.
+              Faz o agente te entrevistar (<span class="inline-code">/grill-me</span>) ou escrever o plano para aprovação (<span class="inline-code">/plan</span>) antes de mexer nos arquivos.
             </p>
             <div class="slash-level-cmds">
-              <span class="slash-cmd-chip">/plan</span>
               <span class="slash-cmd-chip">/grill-me</span>
-              <span class="slash-cmd-chip">/plan /grill-me</span>
+              <span class="slash-cmd-chip">/plan</span>
             </div>
           </article>
 
@@ -1396,7 +1395,7 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
             <div class="stage-title-group">
               <p class="stage-eyebrow">Gráfico Interativo 05 · Painel de Slash Commands &amp; Multi-Agentes</p>
               <h4 class="stage-title">Qual comando com barra usar agora? Compare os bastidores ao vivo</h4>
-              <p class="stage-hint">Escolha a sua situação abaixo (ou clique direto nos 5 modos) para ver o diagrama de como o Antigravity organiza os agentes, quando usar, disponibilidade por plano e um prompt pronto para copiar.</p>
+              <p class="stage-hint">Escolha a sua situação abaixo (ou clique direto nos 6 modos) para ver o diagrama de como o Antigravity organiza o trabalho, quando usar, disponibilidade por plano e um prompt pronto para copiar.</p>
             </div>
           </div>
 
@@ -1414,12 +1413,12 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
 
           <div class="era-nav-row">
             <button type="button" class="nav-step-btn" id="slash-prev-btn">← Modo anterior</button>
-            <span class="era-counter" id="slash-counter">Modo 1 de 5 · /plan e /grill-me</span>
+            <span class="era-counter" id="slash-counter">Modo 1 de 6 · /grill-me</span>
             <button type="button" class="nav-step-btn" id="slash-next-btn">Próximo modo →</button>
           </div>
         </div>
 
-        <h4>Outros atalhos úteis no dia a dia (além dos 5 modos principais)</h4>
+        <h4>Outros atalhos úteis no dia a dia (além dos 6 modos principais)</h4>
         <p>
           Sempre que você digita <span class="inline-code">/</span> na caixa de mensagem, o menu do Antigravity também sugere atalhos práticos para testar, agendar ou salvar conhecimento:
         </p>
@@ -1466,7 +1465,7 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
           </article>
         </div>
 
-        <h4>Guia de bolso: comparando 1 agente, <span class="inline-code">/goal</span>, <span class="inline-code">/swarm</span>, <span class="inline-code">/boost</span> e <span class="inline-code">/teamwork</span></h4>
+        <h4>Guia de bolso: comparando <span class="inline-code">/grill-me</span>, <span class="inline-code">/plan</span>, <span class="inline-code">/goal</span>, <span class="inline-code">/swarm</span>, <span class="inline-code">/boost</span> e <span class="inline-code">/teamwork</span></h4>
         <div class="stack-table-wrap">
           <table class="stack-table">
             <thead>
@@ -1481,10 +1480,18 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
             </thead>
             <tbody>
               <tr>
-                <td><strong>Padrão / <span class="inline-code">/plan</span> / <span class="inline-code">/grill-me</span></strong></td>
-                <td>Arquiteto + 1 engenheiro</td>
-                <td>Dia a dia, ajustes rápidos e alinhar ideias antes de mexer</td>
-                <td>Você revisa o plano e testa</td>
+                <td><strong><span class="inline-code">/grill-me</span></strong></td>
+                <td>Arquiteto fazendo perguntas</td>
+                <td>Ideias ainda abertas onde faltam detalhes e escolhas</td>
+                <td>1 pergunta por vez (com recomendada) até alinhar</td>
+                <td>Segundos a minutos</td>
+                <td>Todos os planos</td>
+              </tr>
+              <tr>
+                <td><strong><span class="inline-code">/plan</span></strong></td>
+                <td>Planta e orçamento antes da obra</td>
+                <td>Revisar e aprovar o passo a passo antes de mexer nos arquivos</td>
+                <td>Plano escrito com pausa obrigatória para seu OK</td>
                 <td>Segundos a minutos</td>
                 <td>Todos os planos</td>
               </tr>
@@ -1526,6 +1533,9 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
 
         <div class="gemini4-note-strip">
           <p>
+            <strong>Dica de combinação:</strong> na maioria das vezes você usa apenas um comando (<span class="inline-code">/grill-me</span> se a ideia está aberta, ou <span class="inline-code">/plan</span> se já sabe o que quer e quer aprovar antes). Mas, quando quiser as duas proteções juntas, pode escrever <span class="inline-code">/plan /grill-me</span> na mesma mensagem: o agente entrevista primeiro e depois gera o plano esperando seu OK.
+          </p>
+          <p>
             <strong>Regra de ouro para economizar cota:</strong> modos multi-agentes (<span class="inline-code">/swarm</span>, <span class="inline-code">/boost</span> e <span class="inline-code">/teamwork</span>) rodam vários agentes ao mesmo tempo, consumindo sua cota muito mais rápido que uma conversa normal. Comece sempre pelo modo simples (ou <span class="inline-code">/plan</span>) — e ligue o "turbo" multi-agentes só quando a tarefa realmente ganhar com paralelismo ou verificação rigorosa!
           </p>
           <p>
@@ -1533,6 +1543,7 @@ Me faça perguntas uma de cada vez para decidirmos o visual e os detalhes antes 
           </p>
           <div class="gemini4-note-links">
             <a class="era-ref-chip" href="https://antigravity.google/docs/commands/grill-me/" target="_blank" rel="noopener noreferrer">Docs: /grill-me ↗</a>
+            <a class="era-ref-chip" href="https://antigravity.google/docs/plan/" target="_blank" rel="noopener noreferrer">Docs: /plan ↗</a>
             <a class="era-ref-chip" href="https://antigravity.google/docs/commands/goal/" target="_blank" rel="noopener noreferrer">Docs: /goal ↗</a>
             <a class="era-ref-chip" href="https://antigravity.google/docs/swarm/" target="_blank" rel="noopener noreferrer">Docs: /swarm ↗</a>
             <a class="era-ref-chip" href="https://antigravity.google/docs/boost/" target="_blank" rel="noopener noreferrer">Docs: /boost ↗</a>
